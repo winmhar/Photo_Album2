@@ -1,12 +1,16 @@
 from django.db import models
 from django.contrib.auth.models import User
 from cloudinary.models import CloudinaryField
+from .storage import NoLockFileSystemStorage
 
 
 class Album(models.Model):
-    title = models.CharField(max_length=100)
-    image = CloudinaryField('image')
+    title = models.CharField(max_length=200)
     created_at = models.DateTimeField(auto_now_add=True)
+    image = models.ImageField(
+        upload_to='albums/',
+        storage=NoLockFileSystemStorage()
+    )
 
     def __str__(self):
         return self.title
